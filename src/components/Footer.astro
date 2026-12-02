@@ -19,11 +19,11 @@ const year = new Date().getFullYear();
           {site.firstName.toUpperCase()}<span class="text-accent-lime">.</span>
         </p>
         <p class="mt-2 max-w-sm font-athelas text-sm leading-relaxed text-text-muted">
-          {site.role} yang membangun produk web dan menyambungkan AI ke dalamnya.
+          {site.role} building web products and integrating AI into them.
         </p>
       </div>
 
-      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Navigasi footer">
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Footer navigation">
         {nav.map((item) => (
           <a href={item.href} class="text-bg-light-3 transition-colors hover:text-accent-lime">
             {item.label}
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="mt-6 flex flex-col gap-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} {site.name}. Dibangun dengan Astro, Tailwind, dan Phosphor.</p>
+      <p>© {year} {site.name}. Built with Astro, Tailwind, and Phosphor.</p>
       <div class="flex items-center gap-2">
         <a
           href={site.github}

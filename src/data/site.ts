@@ -11,88 +11,91 @@ export interface EducationItem {
   period: string;
 }
 
-/**
- * Dummy portfolio data. Replace every value here with your own — the pages
- * read from this file only, so nothing else needs editing.
- */
 export const site = {
-  name: "Raka Pratama",
-  firstName: "Raka",
-  lastName: "Pratama",
-  role: "Full Stack Developer",
+  name: "Muhammad Ammar Rashid",
+  firstName: "Ammar",
+  lastName: "Rashid",
+  role: "Full-Stack Developer",
   focus: "AI Integration",
-  email: "raka@example.com",
-  location: "Bandung, Indonesia",
-  availability: "Terbuka untuk kolaborasi dan tawaran kerja.",
+  email: "ammar.rashid221@gmail.com",
+  location: "Bekasi, Indonesia",
+  availability: "Open to collaborations, internships, and job opportunities.",
   intro:
-    "Membangun produk web dari database sampai antarmuka, kini menyambungkan AI ke dalam alur kerja nyata.",
+    "Hi! I'm an Informatics Engineering student at Universitas Gunadarma passionate about full-stack development and AI integration. Let's connect and build something great!",
   bio: [
-    "Saya mulai dari backend dan database, lalu terbawa ke frontend karena suka melihat produk jadi bisa dipakai orang. Sekarang fokus saya membangun aplikasi web yang rapi di kedua sisi.",
-    "Belakangan ini saya belajar integrasi AI: bukan sekadar memanggil API model, tapi memikirkan di mana AI benar-benar membantu pengguna dan di mana justru mengganggu.",
+    "I am a final-year Informatics Engineering student at Universitas Gunadarma focusing on full-stack web development. I specialize in architecting end-to-end applications, from relational database schemas and REST APIs to responsive user interfaces.",
+    "Recently, I have been actively combining web technologies with applied AI—ranging from transaction pattern clustering and Google Gemini API integration in a smart budgeting app (MONO) to an adaptive evacuation assistant in an earthquake preparedness platform (GTek).",
   ],
-  github: "https://github.com/rakapratama",
-  linkedin: "https://linkedin.com/in/rakapratama",
+  github: "https://github.com/ammarrashiddd",
+  linkedin: "https://www.linkedin.com/in/muhammad-ammar-rashid-7b7338322",
   skills: [
     "TypeScript",
+    "JavaScript",
     "React",
     "Next.js",
     "Node.js",
     "PostgreSQL",
+    "Prisma ORM",
     "Tailwind CSS",
-    "Docker",
     "Python",
-    "OpenAI API",
-    "LangChain",
+    "TensorFlow",
+    "Google Gemini AI SDK",
+    "K-Means Clustering",
   ],
   experience: [
     {
-      role: "Full Stack Developer",
-      company: "Studio Digital Nusantara",
-      period: "2024 — Sekarang",
+      role: "Next AI Engineer Cohort",
+      company: "ASAH 2026",
+      period: "2026 — Present",
       summary:
-        "Membangun aplikasi internal dan klien dengan Next.js, Node.js, dan PostgreSQL, termasuk fitur pencarian dan ringkasan berbasis AI.",
+        "Participating in an intensive Artificial Intelligence Engineering program focused on developing Python-based Machine Learning, Deep Learning, and Generative AI solutions.",
     },
     {
-      role: "Backend Developer",
-      company: "Kriya Teknologi",
-      period: "2022 — 2024",
+      role: "Full-Stack & Applied AI Developer (Scientific Research)",
+      company: "MONO - Smart Budgeting Web App",
+      period: "2026",
       summary:
-        "Merancang REST API, skema database, dan pipeline data, serta menjaga endpoint utama tetap cepat dan stabil.",
+        "Built a smart personal finance web application using Next.js, TypeScript, Prisma ORM, and PostgreSQL. Integrated local K-Means Clustering for expense pattern classification (<1.2s inference, 92% accuracy) and Google Gemini API with SHA-256 caching.",
     },
     {
-      role: "Web Developer (Freelance)",
-      company: "Berbagai klien",
-      period: "2021 — 2022",
+      role: "Full-Stack & AI Developer (Personal Project)",
+      company: "GTek - Earthquake Preparedness Platform",
+      period: "2026",
       summary:
-        "Membuat landing page dan toko online kecil dengan fokus pada performa dan kemudahan pengelolaan konten.",
+        "Architected an earthquake monitoring and risk analysis platform using Next.js, PostgreSQL, and React-Leaflet, featuring a Google Gemini API evacuation assistant with a rule-based safety fallback protocol.",
     },
   ] as ExperienceItem[],
   education: [
     {
-      degree: "S1 Teknik Informatika",
-      school: "Universitas Nusantara",
-      period: "2017 — 2021",
+      degree: "Bachelor of Informatics Engineering",
+      school: "Universitas Gunadarma",
+      period: "2023 — Present",
     },
     {
-      degree: "Bootcamp Web Development",
-      school: "Sekolah Koding Intensif",
-      period: "2021",
+      degree: "IT - AI Agent for Programming (Score: 97/100)",
+      school: "IBM SkillsBuild & Hacktiv8 Indonesia",
+      period: "2026",
+    },
+    {
+      degree: "MikroTik Certified Network Associate (MTCNA)",
+      school: "MikroTik",
+      period: "2022",
     },
   ] as EducationItem[],
   aiFocus: {
-    title: "Integrasi AI",
-    body: "Menyambungkan model bahasa ke produk tanpa mengorbankan kejelasan dan kontrol pengguna.",
+    title: "AI Integration",
+    body: "Connecting language models and machine learning to products without sacrificing clarity, speed, or user control.",
     items: [
-      "LLM dan prompt engineering",
-      "RAG dengan vector database",
-      "AI agent untuk otomasi alur kerja",
-      "Evaluasi kualitas jawaban",
+      "Google Gemini SDK & structured JSON output",
+      "Machine Learning (K-Means Clustering & TensorFlow)",
+      "AI agents for workflow automation",
+      "SHA-256 caching & rule-based safety fallbacks",
     ],
   },
   currentlyLearning: [
-    "Function calling & tool use",
-    "Evaluasi RAG",
-    "Struktur data untuk retrieval",
-    "Biaya dan latensi inference",
+    "Multimodal extraction & AI agent workflows",
+    "ONNX model inference in web environments",
+    "Linux VPS server deployment & management",
+    "LLM inference cost and latency optimization",
   ],
 };

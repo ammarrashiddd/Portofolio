@@ -2,11 +2,11 @@
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site";
 
-const quickStack = ["TypeScript", "React", "Node.js", "PostgreSQL", "OpenAI"];
+const quickStack = ["Designing, Developing, Deploying..."];
 ---
 
 <section
-  class="relative flex min-h-[calc(100svh_-_7.5rem)] items-center overflow-hidden bg-surface-dark text-text-light md:min-h-[calc(100svh_-_4rem)]"
+  class="relative flex min-h-[calc(100svh-7.5rem)] items-center overflow-hidden bg-surface-dark text-text-light md:min-h-[calc(100svh-4rem)]"
 >
   <div class="wrap grid items-center gap-10 py-12 md:grid-cols-[1.15fr_0.85fr]">
     <div class="animate-enter">
@@ -19,16 +19,12 @@ const quickStack = ["TypeScript", "React", "Node.js", "PostgreSQL", "OpenAI"];
         <span class="text-accent-lime">full stack developer.</span>
       </h1>
 
-      <p class="mt-6 max-w-xl font-athelas text-lg leading-relaxed text-bg-light-3 sm:text-xl">
-        {site.intro}
-      </p>
-
       <div class="mt-8 flex flex-wrap gap-3">
         <a
           href="/projects"
           class="btn bg-accent-lime text-surface-dark hover:bg-accent-blue hover:text-text-light"
         >
-          Lihat proyek
+          View projects
           <Icon name="arrow-up-right" size={18} />
         </a>
       </div>
@@ -38,26 +34,21 @@ const quickStack = ["TypeScript", "React", "Node.js", "PostgreSQL", "OpenAI"];
       </p>
     </div>
 
-    <div class="hidden animate-enter md:block" style="animation-delay:120ms">
-      <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-accent-lime text-surface-dark">
-        <div class="flex h-full flex-col justify-between p-6">
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-[0.15em]">
-            <span>Portfolio</span>
-            <span>2026</span>
-          </div>
-
-          <div class="font-display text-[7rem] font-extrabold leading-none tracking-tighter sm:text-[8rem]">
-            AI
-          </div>
-
-          <div class="flex items-end justify-between gap-4">
-            <p class="max-w-[11rem] text-sm font-semibold leading-snug">
-              Membangun produk web, lalu menyambungkan AI ke dalamnya.
-            </p>
-            <Icon name="asterisk" size={44} />
-          </div>
-        </div>
-      </div>
+    <div>
+      <img
+        src="/foto-profil/profile.jpg"
+        alt={`Foto ${site.firstName} ${site.lastName}`}
+        width="3120"
+        height="4160"
+        fetchpriority="high"
+        class="mb-5 size-28 rounded-full object-cover object-[center_35%] ring-2 ring-accent-lime"
+      />
+      <p class="max-w-xl font-display font-bold text-xl leading-relaxed text-bg-light-3 sm:text-2xl">
+        Let's Connect
+      </p>
+      <p class="mt-3 max-w-xl font-athelas text-lg leading-relaxed text-bg-light-3 sm:text-xl">
+        {site.intro}
+      </p>
     </div>
   </div>
 </section>

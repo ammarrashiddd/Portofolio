@@ -71,7 +71,8 @@ export const projects: Project[] = [
     description:
       "Papan tugas real-time untuk tim kecil: drag-and-drop, komentar, dan notifikasi tanpa perlu refresh.",
     role: "Frontend developer",
-    problem: "Tim kecil butuh papan tugas yang bisa diubah bersama tanpa menekan refresh.",
+    problem:
+      "Tim kecil butuh papan tugas yang bisa diubah bersama tanpa menekan refresh.",
     approach:
       "Firebase Realtime Database menyinkronkan kartu dan komentar, sementara antarmuka Vue memperbarui papan langsung dari event.",
     highlights: [
@@ -92,7 +93,8 @@ export const projects: Project[] = [
     description:
       "Repositori catatan dan eksperimen integrasi AI: prompt, arsitektur RAG, dan hasil evaluasi tiap percobaan.",
     role: "Penulis dan maintainer",
-    problem: "Eksperimen AI mudah hilang di riwayat chat dan notebook yang berserakan.",
+    problem:
+      "Eksperimen AI mudah hilang di riwayat chat dan notebook yang berserakan.",
     approach:
       "Setiap eksperimen dicatat sebagai halaman Markdown berisi prompt, arsitektur, dan hasil evaluasi, lalu dibangun statis dengan Astro.",
     highlights: [
@@ -113,7 +115,8 @@ export const projects: Project[] = [
     description:
       "Dashboard ringkas untuk memantau penjualan dan trafik, dengan filter periode dan ekspor CSV.",
     role: "Full stack developer",
-    problem: "Laporan penjualan bulanan disusun manual dari ekspor CSV dan memakan satu hari kerja.",
+    problem:
+      "Laporan penjualan bulanan disusun manual dari ekspor CSV dan memakan satu hari kerja.",
     approach:
       "Transaksi diagregasi di PostgreSQL, ditampilkan sebagai grafik dengan filter periode, lalu bisa diekspor kembali ke CSV.",
     highlights: [
@@ -134,20 +137,28 @@ export const featuredProjects = projects.filter((p) => p.featured);
 
 export const accentTheme: Record<
   Accent,
-  { card: string; chip: string; meta: string; primary: string; secondary: string }
+  {
+    card: string;
+    chip: string;
+    meta: string;
+    primary: string;
+    secondary: string;
+  }
 > = {
   lime: {
     card: "bg-accent-lime text-surface-dark",
     chip: "border-black/15 bg-black/5",
     meta: "text-surface-dark/70",
-    primary: "bg-surface-dark text-accent-lime hover:bg-accent-blue hover:text-text-light",
+    primary:
+      "bg-surface-dark text-accent-lime hover:bg-accent-blue hover:text-text-light",
     secondary: "border border-black/20 text-surface-dark hover:bg-black/10",
   },
   blue: {
     card: "bg-accent-blue text-text-light",
     chip: "border-white/25 bg-white/10",
     meta: "text-white/75",
-    primary: "bg-bg-light text-accent-blue hover:bg-accent-lime hover:text-surface-dark",
+    primary:
+      "bg-bg-light text-accent-blue hover:bg-accent-lime hover:text-surface-dark",
     secondary: "border border-white/30 text-text-light hover:bg-white/10",
   },
   dark: {
