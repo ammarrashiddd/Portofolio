@@ -14,14 +14,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <Hero />
 
   <section class="bg-bg-light py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="wrap">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-xl">
           <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">
-            Project unggulan
+            Portofolio
           </p>
           <h2 class="font-moara text-3xl font-extrabold leading-tight sm:text-4xl">
-            Dua yang paling saya banggakan.
+            Proyek unggulan.
           </h2>
         </div>
         <a
@@ -50,11 +50,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
   </section>
 
   <section class="bg-bg-light-2 py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="wrap">
       <div class="mb-8 max-w-xl">
         <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">Kontak</p>
         <h2 class="font-moara text-3xl font-extrabold leading-tight sm:text-4xl">
-          Punya proyek? Mari bicara.
+          Hubungi saya.
         </h2>
       </div>
 
@@ -121,6 +121,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </p>
         </BentoCard>
       </div>
+
+      <a
+        href="/contact"
+        class="btn mt-8 bg-accent-lime text-surface-dark hover:bg-accent-blue hover:text-text-light"
+      >
+        Hubungi saya
+        <Icon name="arrow-up-right" size={18} />
+      </a>
     </div>
   </section>
 </BaseLayout>

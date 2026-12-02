@@ -74,8 +74,26 @@ body {
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  /* Two-tone ring so it stays visible on both the light page and the dark hero. */
+  box-shadow:
+    0 0 0 2px var(--color-bg-light),
+    0 0 0 4px var(--color-surface-dark);
+}
+
+/* One container for every section, nav and footer. */
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 1.5rem;
+  }
 }
 
 /* --- Buttons: one base, two colour treatments --- */
@@ -182,7 +200,7 @@ body {
 
 /* --- Accessibility --- */
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: 1rem;
   top: -4rem;
   z-index: 100;

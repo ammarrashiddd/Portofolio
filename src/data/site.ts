@@ -25,7 +25,7 @@ export const site = {
   location: "Bandung, Indonesia",
   availability: "Terbuka untuk kolaborasi dan tawaran kerja.",
   intro:
-    "Full stack developer yang membangun produk web dari database sampai antarmuka, kini menyambungkan AI ke dalam alur kerja nyata.",
+    "Membangun produk web dari database sampai antarmuka, kini menyambungkan AI ke dalam alur kerja nyata.",
   bio: [
     "Saya mulai dari backend dan database, lalu terbawa ke frontend karena suka melihat produk jadi bisa dipakai orang. Sekarang fokus saya membangun aplikasi web yang rapi di kedua sisi.",
     "Belakangan ini saya belajar integrasi AI: bukan sekadar memanggil API model, tapi memikirkan di mana AI benar-benar membantu pengguna dan di mana justru mengganggu.",

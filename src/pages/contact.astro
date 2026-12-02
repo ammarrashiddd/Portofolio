@@ -5,7 +5,7 @@ import Icon from "../components/Icon.astro";
 import { site } from "../data/site";
 
 const inputClass =
-  "w-full rounded-lg border border-bg-light-3 bg-bg-light-2 px-4 py-3 text-sm text-text-dark placeholder:text-text-muted focus:border-accent-blue focus:outline-none";
+  "w-full rounded-lg border border-bg-light-3 bg-bg-light-2 px-4 py-3 text-sm text-text-dark placeholder:text-text-muted focus:border-accent-blue";
 ---
 
 <BaseLayout
@@ -13,7 +13,7 @@ const inputClass =
   description="Hubungi Raka Pratama untuk kolaborasi, tawaran kerja, atau pertanyaan seputar proyek."
 >
   <section class="bg-bg-light py-14 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="wrap">
       <header class="mb-10 max-w-2xl">
         <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">Contact</p>
         <h1 class="font-moara text-4xl font-extrabold leading-[1.05] sm:text-5xl">
@@ -35,8 +35,10 @@ const inputClass =
           </div>
 
           <form
+            id="contact-form"
             class="flex flex-col gap-4"
-            action="https://formspree.io/f/your-form-id"
+            data-email={site.email}
+            action={`mailto:${site.email}`}
             method="POST"
           >
             <div class="grid gap-4 sm:grid-cols-2">
@@ -86,9 +88,11 @@ const inputClass =
               <Icon name="paper-plane-tilt" size={18} />
             </button>
 
+            <p id="form-status" role="status" aria-live="polite" class="text-sm font-semibold text-accent-blue"></p>
+
             <p class="text-xs font-semibold text-text-muted">
-              Form masih memakai endpoint demo. Ganti <code>action</code> ke Formspree Anda agar
-              pesan benar-benar terkirim.
+              Form ini membuka aplikasi email Anda dengan nama, alamat, dan pesan yang sudah
+              terisi. Kirim dari sana; tidak ada data yang disimpan di situs ini.
             </p>
           </form>
         </BentoCard>
@@ -146,3 +150,36 @@ const inputClass =
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const bindContactForm = () => {
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "1";
+
+    const status = document.querySelector<HTMLParagraphElement>("#form-status");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "");
+      const email = String(data.get("email") ?? "");
+      const message = String(data.get("message") ?? "");
+      const to = form.dataset.email ?? "";
+
+      const subject = encodeURIComponent(`Pesan dari ${name}`);
+      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+
+      if (status) {
+        status.textContent =
+          "Aplikasi email Anda dibuka. Kirim pesan dari sana untuk menyelesaikan.";
+      }
+    });
+  };
+
+  document.addEventListener("astro:page-load", bindContactForm);
+  bindContactForm();
+</script>
