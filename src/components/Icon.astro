@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** Phosphor slug without the `ph-` prefix, e.g. "github-logo", "arrow-up-right". */
+  name: string;
+  size?: number | string;
+  class?: string;
+}
+
+const { name, size = 20, class: className = "" } = Astro.props;
+const px = typeof size === "number" ? `${size}px` : size;
+---
+
+<i class={`ph ph-${name} ${className}`} style={`font-size:${px}`} aria-hidden="true"></i>

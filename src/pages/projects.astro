@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Icon from "../components/Icon.astro";
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<BaseLayout
+  title={`Projects — ${site.name}`}
+  description="Koleksi proyek full stack dan eksperimen integrasi AI."
+>
+  <section class="bg-bg-light py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <header class="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">Projects</p>
+          <h1 class="font-moara text-4xl font-extrabold leading-[1.05] sm:text-5xl">
+            Karya yang sudah berjalan.
+          </h1>
+          <p class="mt-4 font-athelas text-lg leading-relaxed text-surface-card">
+            Dari toko online sampai asisten AI untuk dokumentasi produk. Semua data di bawah masih
+            dummy dan siap diganti dengan proyek Anda.
+          </p>
+        </div>
+        <a
+          href="/contact"
+          class="btn bg-accent-blue text-text-light hover:bg-accent-lime hover:text-surface-dark"
+        >
+          Diskusi proyek
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+      </header>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, i) => (
+          <ProjectCard
+            {...project}
+            index={pad(i + 1)}
+            className={i === 0 ? "sm:col-span-2" : ""}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BentoCard from "../components/BentoCard.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+
+const inputClass =
+  "w-full rounded-lg border border-bg-light-3 bg-bg-light-2 px-4 py-3 text-sm text-text-dark placeholder:text-text-muted focus:border-accent-blue focus:outline-none";
+---
+
+<BaseLayout
+  title={`Contact — ${site.name}`}
+  description="Hubungi Raka Pratama untuk kolaborasi, tawaran kerja, atau pertanyaan seputar proyek."
+>
+  <section class="bg-bg-light py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <header class="mb-10 max-w-2xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">Contact</p>
+        <h1 class="font-moara text-4xl font-extrabold leading-[1.05] sm:text-5xl">
+          Ceritakan yang sedang Anda bangun.
+        </h1>
+        <p class="mt-4 font-athelas text-lg leading-relaxed text-surface-card">
+          Isi form di bawah atau kirim email langsung. Sertakan konteks singkat agar balasan saya
+          lebih berguna.
+        </p>
+      </header>
+
+      <div class="bento-grid">
+        <BentoCard className="bento-card--light bento-lg">
+          <div>
+            <h2 class="font-moara text-2xl font-extrabold">Kirim pesan</h2>
+            <p class="mt-1 text-sm font-semibold text-surface-card">
+              Kolom bertanda wajib diisi.
+            </p>
+          </div>
+
+          <form
+            class="flex flex-col gap-4"
+            action="https://formspree.io/f/your-form-id"
+            method="POST"
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="name" class="text-sm font-bold text-text-dark">Nama</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Nama Anda"
+                  class={inputClass}
+                  required
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="email" class="text-sm font-bold text-text-dark">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="nama@domain.com"
+                  class={inputClass}
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="message" class="text-sm font-bold text-text-dark">Pesan</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Apa yang ingin Anda diskusikan?"
+                class={inputClass}
+                required
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn self-start bg-accent-blue px-6 text-text-light hover:bg-accent-lime hover:text-surface-dark"
+            >
+              Kirim pesan
+              <Icon name="paper-plane-tilt" size={18} />
+            </button>
+
+            <p class="text-xs font-semibold text-text-muted">
+              Form masih memakai endpoint demo. Ganti <code>action</code> ke Formspree Anda agar
+              pesan benar-benar terkirim.
+            </p>
+          </form>
+        </BentoCard>
+
+        <BentoCard className="bento-card--stack bento-md">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-text-muted">Detail</p>
+          <ul class="space-y-4 text-sm font-semibold">
+            <li class="flex items-center gap-3">
+              <Icon name="envelope-simple" size={22} class="text-accent-lime" />
+              <a href={`mailto:${site.email}`} class="break-all hover:underline">{site.email}</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <Icon name="map-pin" size={22} class="text-accent-lime" />
+              {site.location}
+            </li>
+            <li class="flex items-center gap-3">
+              <Icon name="clock" size={22} class="text-accent-lime" />
+              {site.availability}
+            </li>
+          </ul>
+        </BentoCard>
+
+        <BentoCard className="bento-sm">
+          <div class="flex h-full flex-col justify-between gap-3">
+            <Icon name="github-logo" size={28} />
+            <p class="font-moara text-lg font-extrabold">GitHub</p>
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-sm font-semibold text-accent-lime hover:underline"
+            >
+              Buka
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+        </BentoCard>
+
+        <BentoCard className="bento-card--blue bento-sm">
+          <div class="flex h-full flex-col justify-between gap-3">
+            <Icon name="linkedin-logo" size={28} />
+            <p class="font-moara text-lg font-extrabold">LinkedIn</p>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-sm font-semibold text-accent-lime hover:underline"
+            >
+              Buka
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+        </BentoCard>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

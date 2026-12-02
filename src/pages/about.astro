@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BentoCard from "../components/BentoCard.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+
+const chipLight =
+  "rounded-full border border-bg-light-3 bg-bg-light-2 px-3 py-1 text-xs font-semibold text-surface-card";
+const chipLime =
+  "rounded-full border border-black/15 bg-black/5 px-3 py-1 text-xs font-semibold text-surface-dark";
+---
+
+<BaseLayout title={`About — ${site.name}`} description={site.bio[0]}>
+  <section class="bg-bg-light py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <header class="mb-10 max-w-2xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">About</p>
+        <h1 class="font-moara text-4xl font-extrabold leading-[1.05] sm:text-5xl">
+          Developer yang suka produk jadi, bukan hanya kode.
+        </h1>
+        <p class="mt-4 font-athelas text-lg leading-relaxed text-surface-card">
+          {site.role} · {site.focus} · {site.location}
+        </p>
+      </header>
+
+      <div class="bento-grid">
+        <BentoCard className="bento-lg">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-text-muted">Profil</p>
+            <h2 class="mt-2 font-moara text-2xl font-extrabold">{site.name}</h2>
+            <p class="mt-1 text-sm font-semibold text-bg-light-3">
+              {site.role} · {site.focus}
+            </p>
+          </div>
+          <div class="space-y-3 font-athelas text-base leading-relaxed text-bg-light-3">
+            {site.bio.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <p class="flex items-center gap-2 text-sm font-semibold text-bg-light-3">
+            <Icon name="map-pin" size={18} />
+            {site.location}
+          </p>
+        </BentoCard>
+
+        <BentoCard className="bento-card--light bento-card--stack bento-md">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Stack</p>
+          <div class="flex flex-wrap gap-2">
+            {site.skills.map((skill) => <span class={chipLight}>{skill}</span>)}
+          </div>
+        </BentoCard>
+
+        <BentoCard className="bento-card--lime bento-md">
+          <p class="text-xs font-bold uppercase tracking-[0.18em]">Integrasi AI</p>
+          <p class="text-sm font-semibold leading-relaxed">{site.aiFocus.body}</p>
+          <ul class="space-y-1.5 text-sm font-semibold">
+            {site.aiFocus.items.map((item) => (
+              <li class="flex items-start gap-2">
+                <Icon name="check" size={16} class="mt-0.5" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </BentoCard>
+
+        <BentoCard className="bento-card--light bento-lg">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Pengalaman</p>
+          <ul class="flex flex-col divide-y divide-bg-light-3">
+            {site.experience.map((job) => (
+              <li class="py-3 first:pt-0 last:pb-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-moara text-lg font-extrabold">{job.role}</h3>
+                  <span class="text-xs font-bold text-surface-card">{job.period}</span>
+                </div>
+                <p class="text-sm font-bold text-accent-blue">{job.company}</p>
+                <p class="mt-1 font-athelas text-sm leading-relaxed text-surface-card">
+                  {job.summary}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </BentoCard>
+
+        <BentoCard className="bento-card--blue bento-md">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">Pendidikan</p>
+          <ul class="space-y-3">
+            {site.education.map((item) => (
+              <li>
+                <p class="text-xs font-bold text-white/70">{item.period}</p>
+                <p class="font-moara text-lg font-extrabold leading-tight">{item.degree}</p>
+                <p class="text-sm font-semibold text-white/85">{item.school}</p>
+              </li>
+            ))}
+          </ul>
+        </BentoCard>
+
+        <BentoCard className="bento-card--light bento-md">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">
+            Sedang dipelajari
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {site.currentlyLearning.map((item) => <span class={chipLight}>{item}</span>)}
+          </div>
+          <p class="flex items-center gap-2 font-athelas text-sm text-surface-card">
+            <Icon name="brain" size={18} class="text-accent-blue" />
+            Fokus pada AI yang berguna, bukan sekadar demo.
+          </p>
+        </BentoCard>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+
+const nav = [
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-surface-dark text-text-light">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col gap-8 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="font-moara text-2xl font-extrabold">
+          {site.firstName.toUpperCase()}<span class="text-accent-lime">.</span>
+        </p>
+        <p class="mt-2 max-w-sm font-athelas text-sm leading-relaxed text-text-muted">
+          {site.role} yang membangun produk web dan menyambungkan AI ke dalamnya.
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Navigasi footer">
+        {nav.map((item) => (
+          <a href={item.href} class="text-bg-light-3 transition-colors hover:text-accent-lime">
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name}. Dibangun dengan Astro, Tailwind, dan Phosphor.</p>
+      <div class="flex items-center gap-2">
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 transition-colors hover:border-accent-lime hover:text-accent-lime"
+        >
+          <Icon name="github-logo" size={18} />
+        </a>
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 transition-colors hover:border-accent-lime hover:text-accent-lime"
+        >
+          <Icon name="linkedin-logo" size={18} />
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          aria-label="Email"
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 transition-colors hover:border-accent-lime hover:text-accent-lime"
+        >
+          <Icon name="envelope-simple" size={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

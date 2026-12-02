@@ -1,0 +1,89 @@
+---
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+];
+
+const current = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? current === "/" : current.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 border-b border-bg-light-3 bg-bg-light/90 backdrop-blur">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a href="/" class="font-moara text-xl font-extrabold tracking-tight text-text-dark">
+        {site.firstName.toUpperCase()}<span class="text-accent-blue">.</span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+        {nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class={`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold transition-colors ${
+              isActive(item.href)
+                ? "bg-surface-dark text-text-light"
+                : "text-surface-card hover:bg-bg-light-2"
+            }`}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-1">
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="flex h-11 w-11 items-center justify-center rounded-lg text-surface-card transition-colors hover:bg-bg-light-2 hover:text-text-dark"
+        >
+          <Icon name="github-logo" size={20} />
+        </a>
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="flex h-11 w-11 items-center justify-center rounded-lg text-surface-card transition-colors hover:bg-bg-light-2 hover:text-accent-blue"
+        >
+          <Icon name="linkedin-logo" size={20} />
+        </a>
+        <span class="hidden sm:inline-flex">
+          <a
+            href="/contact"
+            class="btn ml-1 bg-accent-blue text-text-light hover:bg-accent-lime hover:text-surface-dark"
+          >
+            Hubungi
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <nav
+      class="-mx-1 flex gap-1 overflow-x-auto pb-3 md:hidden"
+      aria-label="Navigasi utama (mobile)"
+    >
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? "page" : undefined}
+          class={`flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+            isActive(item.href)
+              ? "bg-surface-dark text-text-light"
+              : "text-surface-card hover:bg-bg-light-2"
+          }`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

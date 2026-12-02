@@ -1,0 +1,11 @@
+---
+export interface BentoCardProps {
+  className?: string;
+}
+
+const { className = "" } = Astro.props;
+---
+
+<div class={`bento-card ${className}`}>
+  <slot />
+</div>

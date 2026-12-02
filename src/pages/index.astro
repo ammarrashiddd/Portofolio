@@ -1,0 +1,126 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import BentoCard from "../components/BentoCard.astro";
+import Icon from "../components/Icon.astro";
+import { featuredProjects } from "../data/projects";
+import { site } from "../data/site";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<BaseLayout title={`${site.name} — ${site.role}`} description={site.intro}>
+  <Hero />
+
+  <section class="bg-bg-light py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-xl">
+          <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">
+            Project unggulan
+          </p>
+          <h2 class="font-moara text-3xl font-extrabold leading-tight sm:text-4xl">
+            Dua yang paling saya banggakan.
+          </h2>
+        </div>
+        <a
+          href="/projects"
+          class="hidden items-center gap-1 text-sm font-bold text-accent-blue hover:underline sm:inline-flex"
+        >
+          Semua proyek
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        {featuredProjects.map((project, i) => (
+          <ProjectCard {...project} index={pad(i + 1)} />
+        ))}
+      </div>
+
+      <a
+        href="/projects"
+        class="mt-6 inline-flex items-center gap-1 text-sm font-bold text-accent-blue hover:underline sm:hidden"
+      >
+        Semua proyek
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-bg-light-2 py-16 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 max-w-xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">Kontak</p>
+        <h2 class="font-moara text-3xl font-extrabold leading-tight sm:text-4xl">
+          Punya proyek? Mari bicara.
+        </h2>
+      </div>
+
+      <div class="bento-grid">
+        <BentoCard className="bento-card--lime bento-md">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold uppercase tracking-[0.18em]">Email</p>
+            <Icon name="envelope-simple" size={24} />
+          </div>
+          <a
+            href={`mailto:${site.email}`}
+            class="font-moara text-2xl font-extrabold leading-tight break-all hover:underline"
+          >
+            {site.email}
+          </a>
+          <p class="text-sm font-semibold">Balasan biasanya dalam 1–2 hari kerja.</p>
+        </BentoCard>
+
+        <BentoCard className="bento-sm">
+          <div class="flex flex-col gap-3">
+            <Icon name="github-logo" size={28} />
+            <p class="font-moara text-lg font-extrabold">GitHub</p>
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-accent-lime hover:underline"
+            >
+              Lihat profil
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+        </BentoCard>
+
+        <BentoCard className="bento-card--blue bento-sm">
+          <div class="flex flex-col gap-3">
+            <Icon name="linkedin-logo" size={28} />
+            <p class="font-moara text-lg font-extrabold">LinkedIn</p>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-accent-lime hover:underline"
+            >
+              Terhubung
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+          </div>
+        </BentoCard>
+
+        <BentoCard className="bento-card--light bento-card--stack bento-md">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Ketersediaan</p>
+          <p class="font-athelas text-lg leading-relaxed text-surface-card">{site.availability}</p>
+        </BentoCard>
+
+        <BentoCard className="bento-card--light bento-md">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Lokasi</p>
+          <p class="flex items-center gap-2 font-moara text-xl font-extrabold">
+            <Icon name="map-pin" size={22} />
+            {site.location}
+          </p>
+          <p class="font-athelas text-sm leading-relaxed text-surface-card">
+            Bekerja jarak jauh dengan tim lintas zona waktu.
+          </p>
+        </BentoCard>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
