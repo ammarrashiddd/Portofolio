@@ -20,7 +20,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">
             Portofolio
           </p>
-          <h2 class="font-moara text-3xl font-extrabold leading-tight sm:text-4xl">
+          <h2 class="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
             Proyek unggulan.
           </h2>
         </div>
@@ -53,7 +53,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <div class="wrap">
       <div class="mb-8 max-w-xl">
         <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">Kontak</p>
-        <h2 class="font-moara text-3xl font-extrabold leading-tight sm:text-4xl">
+        <h2 class="font-display text-3xl font-extrabold leading-tight sm:text-4xl">
           Hubungi saya.
         </h2>
       </div>
@@ -66,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </div>
           <a
             href={`mailto:${site.email}`}
-            class="font-moara text-2xl font-extrabold leading-tight break-all hover:underline"
+            class="font-display text-2xl font-extrabold leading-tight break-all hover:underline"
           >
             {site.email}
           </a>
@@ -76,7 +76,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
         <BentoCard className="bento-sm">
           <div class="flex flex-col gap-3">
             <Icon name="github-logo" size={28} />
-            <p class="font-moara text-lg font-extrabold">GitHub</p>
+            <p class="font-display text-lg font-extrabold">GitHub</p>
             <a
               href={site.github}
               target="_blank"
@@ -92,7 +92,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
         <BentoCard className="bento-card--blue bento-sm">
           <div class="flex flex-col gap-3">
             <Icon name="linkedin-logo" size={28} />
-            <p class="font-moara text-lg font-extrabold">LinkedIn</p>
+            <p class="font-display text-lg font-extrabold">LinkedIn</p>
             <a
               href={site.linkedin}
               target="_blank"
@@ -112,7 +112,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
         <BentoCard className="bento-card--light bento-md">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Lokasi</p>
-          <p class="flex items-center gap-2 font-moara text-xl font-extrabold">
+          <p class="flex items-center gap-2 font-display text-xl font-extrabold">
             <Icon name="map-pin" size={22} />
             {site.location}
           </p>

@@ -15,7 +15,7 @@ const chipLime =
     <div class="wrap">
       <header class="mb-10 max-w-2xl">
         <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">About</p>
-        <h1 class="font-moara text-4xl font-extrabold leading-[1.05] sm:text-5xl">
+        <h1 class="font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl">
           Developer yang suka produk jadi, bukan hanya kode.
         </h1>
         <p class="mt-4 font-athelas text-lg leading-relaxed text-surface-card">
@@ -27,7 +27,7 @@ const chipLime =
         <BentoCard className="bento-lg">
           <div>
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-text-muted">Profil</p>
-            <h2 class="mt-2 font-moara text-2xl font-extrabold">{site.name}</h2>
+            <h2 class="mt-2 font-display text-2xl font-extrabold">{site.name}</h2>
             <p class="mt-1 text-sm font-semibold text-bg-light-3">
               {site.role} · {site.focus}
             </p>
@@ -67,7 +67,7 @@ const chipLime =
             {site.experience.map((job) => (
               <li class="py-3 first:pt-0 last:pb-0">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="font-moara text-lg font-extrabold">{job.role}</h3>
+                  <h3 class="font-display text-lg font-extrabold">{job.role}</h3>
                   <span class="text-xs font-bold text-surface-card">{job.period}</span>
                 </div>
                 <p class="text-sm font-bold text-accent-blue">{job.company}</p>
@@ -85,7 +85,7 @@ const chipLime =
             {site.education.map((item) => (
               <li>
                 <p class="text-xs font-bold text-white/70">{item.period}</p>
-                <p class="font-moara text-lg font-extrabold leading-tight">{item.degree}</p>
+                <p class="font-display text-lg font-extrabold leading-tight">{item.degree}</p>
                 <p class="text-sm font-semibold text-white/85">{item.school}</p>
               </li>
             ))}

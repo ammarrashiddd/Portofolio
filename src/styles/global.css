@@ -1,27 +1,6 @@
 @import url("https://fonts.cdnfonts.com/css/athelas");
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
-
-/* Moara is a licensed/local typeface. Drop the files into public/fonts/ (see README there).
-   Until then headings fall back to Archivo, which shares the same grotesque character. */
-@font-face {
-  font-family: "Moara";
-  src:
-    url("/fonts/Moara-Regular.woff2") format("woff2"),
-    url("/fonts/Moara-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Moara";
-  src:
-    url("/fonts/Moara-Bold.woff2") format("woff2"),
-    url("/fonts/Moara-Bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @theme {
   --color-accent-blue: #0728ef;
@@ -39,7 +18,7 @@
   --color-text-muted: #838384;
 
   --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-moara: "Moara", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Montserrat", "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-athelas: "Athelas", "Iowan Old Style", Georgia, serif;
 
   --animate-enter: enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
