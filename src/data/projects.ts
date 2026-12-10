@@ -1,4 +1,5 @@
 export type Accent = "lime" | "blue" | "dark";
+export type ProjectCategory = "Full Stack" | "AI";
 
 export interface Project {
   slug: string;
@@ -9,7 +10,7 @@ export interface Project {
   approach: string;
   highlights: string[];
   stack: string[];
-  category: "Full Stack" | "AI";
+  category: ProjectCategory[];
   year: string;
   demo?: string;
   github?: string;
@@ -17,119 +18,69 @@ export interface Project {
   featured: boolean;
 }
 
-/** Dummy projects. Edit or replace these with your real work. */
 export const projects: Project[] = [
   {
-    slug: "nusa-commerce",
-    title: "Nusa Commerce",
+    slug: "gtek-earthquake-preparedness",
+    title: "GTek — Earthquake Preparedness Platform",
     description:
-      "An online store with a product catalog, shopping cart, and admin dashboard. Stripe handles payments, and inventory syncs automatically.",
-    role: "Full stack developer",
+      "An all-in-one earthquake preparedness web platform for Indonesian communities combining interactive seismic dashboards, location-based risk analysis, AI evacuation guidance, and crowdsourced damage reports.",
+    role: "Full-Stack & AI Engineer",
     problem:
-      "Small sellers manage inventory in spreadsheets and orders in chat, which often leads to inaccurate stock counts.",
+      "Communities in earthquake-prone regions of Indonesia lack a unified, accessible tool to interpret local seismic risk, receive actionable context-aware evacuation instructions, and verify real-time ground conditions during emergencies.",
     approach:
-      "The catalog, cart, and Stripe payments work as one flow. Payment webhooks update inventory to prevent duplicate deductions.",
+      "Built a full-stack Next.js 16 application backed by PostgreSQL and Prisma, integrating React-Leaflet seismic maps, structured Gemini AI risk interpretation with strict non-hallucination guardrails, and an evacuation assistant equipped with a deterministic rule-based safety fallback when AI services are unreachable.",
     highlights: [
-      "Checkout takes three steps",
-      "Inventory updates after payment is confirmed",
-      "An admin dashboard for orders and products",
+      "Structured Gemini AI outputs explain saved risk scores in Bahasa Indonesia without recalculating or fabricating metrics",
+      "Context-aware evacuation assistant adapts guidance to user situation (indoor, high-rise, outdoor, coastal, driving) and special conditions with a reliable rule-based fallback",
+      "Community reporting feed with severity filtering (Ringan to Darurat), verification voting, and multi-provider authentication (NextAuth Google OAuth, custom GitHub OAuth, and JWT)",
     ],
-    stack: ["Next.js", "Node.js", "PostgreSQL", "Stripe"],
-    category: "Full Stack",
-    year: "2025",
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Google Gemini API",
+      "React-Leaflet",
+      "Tailwind CSS",
+    ],
+    category: ["Full Stack", "AI"],
+    year: "2026",
     demo: "https://example.com",
-    github: "https://github.com/rakapratama",
-    accent: "lime",
-    featured: true,
-  },
-  {
-    slug: "asisten-ai-produk",
-    title: "AI Product Assistant",
-    description:
-      "A customer support chatbot that answers questions from product documentation using RAG and cites its sources.",
-    role: "AI engineer",
-    problem:
-      "Support teams answer the same questions repeatedly because documentation is spread across many pages.",
-    approach:
-      "Documentation is split into smaller chunks and stored in pgvector. The model answers only from relevant chunks and includes its sources.",
-    highlights: [
-      "Answers include links to source pages",
-      "Questions outside the documentation receive an 'I don't know' response",
-      "Evaluated against 40 test questions before release",
-    ],
-    stack: ["React", "Python", "OpenAI API", "pgvector"],
-    category: "AI",
-    year: "2025",
-    demo: "https://example.com",
-    github: "https://github.com/rakapratama",
-    accent: "blue",
-    featured: true,
-  },
-  {
-    slug: "kanban-kolaboratif",
-    title: "Collaborative Kanban Board",
-    description:
-      "A real-time task board for small teams, with drag-and-drop, comments, and notifications without refreshing the page.",
-    role: "Frontend developer",
-    problem:
-      "Small teams need a task board they can update together without refreshing the page.",
-    approach:
-      "Firebase Realtime Database syncs cards and comments, while the Vue interface updates the board as events arrive.",
-    highlights: [
-      "Drag and drop cards between columns",
-      "Real-time comments and notifications",
-      "Works on mobile screens",
-    ],
-    stack: ["Vue.js", "Firebase", "Tailwind CSS"],
-    category: "Full Stack",
-    year: "2024",
-    github: "https://github.com/rakapratama",
+    github: "https://github.com/ammarrashiddd",
     accent: "dark",
-    featured: false,
+    featured: true,
   },
   {
-    slug: "catatan-belajar-ai",
-    title: "AI Learning Notes",
+    slug: "mono",
+    title: "MONO Smart Budgeting",
     description:
-      "A repository of AI integration notes and experiments, including prompts, RAG architectures, and evaluation results.",
-    role: "Writer and maintainer",
+      "An AI-powered personal finance web app that combines daily expense tracking, K-Means spending clustering, and Gemini AI financial advice.",
+    role: "Full-Stack & AI Engineer",
     problem:
-      "AI experiments are easy to lose in chat histories and scattered notebooks.",
+      "Manual expense tracking rarely reveals underlying spending habits, leaving everyday users unsure whether their cash flow is healthy or impulsive.",
     approach:
-      "Each experiment is documented in a Markdown page with its prompt, architecture, and evaluation results, then built as a static site with Astro.",
+      "Built a full-stack Next.js app that classifies normalized transactions with a pre-trained K-Means model and feeds structured context into Gemini AI with SHA-256 caching and a local fallback.",
     highlights: [
-      "One page for each experiment",
-      "Prompts and evaluation results stay together",
-      "Full-text search without a backend",
+      "Clusters spending into Hemat, Sedang, and Impulsif in under 1.2s with 92% accuracy",
+      "Generates 50/30/20 budget reviews and goal insights via structured RAG with Gemini AI",
+      "Cuts redundant API calls with SHA-256 hash caching and a local fallback engine",
     ],
-    stack: ["Astro", "Markdown", "TypeScript"],
-    category: "AI",
-    year: "2024",
-    github: "https://github.com/rakapratama",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "K-Means",
+      "Gemini AI",
+      "Tailwind CSS",
+    ],
+    category: ["Full Stack", "AI"],
+    year: "2026",
+    demo: "https://mono-smart-budgeting.vercel.app/",
+    github: "https://github.com/ammarrashiddd",
     accent: "lime",
-    featured: false,
-  },
-  {
-    slug: "dashboard-analitik",
-    title: "Analytics Dashboard",
-    description:
-      "A compact dashboard for tracking sales and traffic, with date filters and CSV exports.",
-    role: "Full stack developer",
-    problem:
-      "Preparing monthly sales reports from CSV exports takes a full workday.",
-    approach:
-      "Transactions are aggregated in PostgreSQL, displayed in charts with date filters, and available for export to CSV.",
-    highlights: [
-      "Filter dates without reloading the page",
-      "CSV exports respect the active filters",
-      "Aggregation queries are indexed for a year's worth of data",
-    ],
-    stack: ["Next.js", "Drizzle", "PostgreSQL", "Chart.js"],
-    category: "Full Stack",
-    year: "2023",
-    github: "https://github.com/rakapratama",
-    accent: "blue",
-    featured: false,
+    featured: true,
   },
 ];
 

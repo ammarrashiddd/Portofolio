@@ -57,7 +57,7 @@ const isActive = (href: string) =>
         >
           <Icon name="linkedin-logo" size={20} />
         </a>
-        <span class="hidden sm:inline-flex">
+        <span class="sm:inline-flex">
           <a
             href="/contact"
             class="btn ml-1 bg-accent-lime text-surface-dark hover:bg-accent-blue hover:text-text-light"
@@ -76,7 +76,7 @@ const isActive = (href: string) =>
         <a
           href={item.href}
           aria-current={isActive(item.href) ? "page" : undefined}
-          class={`flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors ${
+          class={`flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors first:ml-auto last:mr-auto ${
             isActive(item.href)
               ? "bg-surface-dark text-text-light"
               : "text-surface-card hover:bg-bg-light-2"

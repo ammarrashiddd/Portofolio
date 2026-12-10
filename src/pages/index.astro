@@ -66,11 +66,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
           </div>
           <a
             href={`mailto:${site.email}`}
-            class="font-display text-2xl font-extrabold leading-tight break-all hover:underline"
+            class="my-auto flex items-center font-display text-2xl font-extrabold leading-tight break-all hover:underline"
           >
             {site.email}
           </a>
-          <p class="text-sm font-semibold">Usually replies within 1-2 business days.</p>
         </BentoCard>
 
         <BentoCard className="bento-sm">
@@ -107,17 +106,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
         <BentoCard className="bento-card--light bento-card--stack bento-md">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Availability</p>
-          <p class="font-athelas text-lg leading-relaxed text-surface-card">{site.availability}</p>
+          <p class="my-auto flex items-center font-athelas text-lg leading-relaxed text-surface-card">{site.availability}</p>
         </BentoCard>
 
         <BentoCard className="bento-card--light bento-md">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Location</p>
-          <p class="flex items-center gap-2 font-display text-xl font-extrabold">
+          <p class="my-auto flex items-center gap-2 font-display text-xl font-extrabold">
             <Icon name="map-pin" size={22} />
             {site.location}
-          </p>
-          <p class="font-athelas text-sm leading-relaxed text-surface-card">
-            Working remotely with teams across time zones.
           </p>
         </BentoCard>
       </div>
