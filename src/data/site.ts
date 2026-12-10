@@ -23,14 +23,16 @@ export const site = {
   intro:
     "Hi! I'm an Informatics Engineering student at Universitas Gunadarma passionate about full-stack development and AI integration. Let's connect and build something great!",
   bio: [
-    "I am a final-year Informatics Engineering student at Universitas Gunadarma focusing on full-stack web development. I specialize in architecting end-to-end applications, from relational database schemas and REST APIs to responsive user interfaces.",
-    "Recently, I have been combining web technologies with applied AI. My work includes transaction pattern clustering and Google Gemini API integration in a smart budgeting app (MONO), as well as an adaptive evacuation assistant for an earthquake preparedness platform (GTek).",
+    "I am a final-year Informatics Engineering student at Universitas Gunadarma specializing in full-stack web development. Backed by an early foundation in hardware architecture and systematic troubleshooting, I architect modern end-to-end web applications using Next.js, TypeScript, PostgreSQL, and Prisma ORM.",
+    "Currently honing my AI engineering skills in the ASAH Next AI Engineer cohort by Dicoding, I focus on integrating functional AI agents and machine learning into web products. My recent work includes local K-Means clustering and cached Gemini API insights in a smart budgeting app (MONO), alongside an adaptive evacuation assistant in an earthquake preparedness platform (GTek).",
   ],
   github: "https://github.com/ammarrashiddd",
   linkedin: "https://www.linkedin.com/in/muhammad-ammar-rashid-7b7338322",
   skills: [
-    "TypeScript",
+    "HTML",
+    "CSS",
     "JavaScript",
+    "TypeScript",
     "React",
     "Next.js",
     "Node.js",
@@ -38,17 +40,18 @@ export const site = {
     "Prisma ORM",
     "Tailwind CSS",
     "Python",
+    "GIT",
     "TensorFlow",
     "Google Gemini AI SDK",
-    "K-Means Clustering",
+    "Hugging Face Transformers",
   ],
   experience: [
     {
       role: "Next AI Engineer Cohort",
-      company: "ASAH 2026",
-      period: "2026 to Present",
+      company: "Asah led by Dicoding",
+      period: "Aug 2026 — Present",
       summary:
-        "Participating in an intensive Artificial Intelligence Engineering program focused on developing Python-based Machine Learning, Deep Learning, and Generative AI solutions.",
+        "Completing an intensive AI Engineering curriculum focused on industrial Machine Learning, Deep Learning, and Generative AI. Built Python multimodal document extraction pipelines and trained TensorFlow/Keras image classification models converted for web and mobile deployment.",
     },
     {
       role: "Full-Stack & Applied AI Developer (Scientific Research)",
@@ -58,18 +61,25 @@ export const site = {
         "Built a smart personal finance web application using Next.js, TypeScript, Prisma ORM, and PostgreSQL. Integrated local K-Means Clustering for expense pattern classification (<1.2s inference, 92% accuracy) and Google Gemini API with SHA-256 caching.",
     },
     {
-      role: "Full-Stack & AI Developer (Personal Project)",
+      role: "Front End & AI Developer (Team Project)",
       company: "GTek - Earthquake Preparedness Platform",
       period: "2026",
       summary:
         "Architected an earthquake monitoring and risk analysis platform using Next.js, PostgreSQL, and React-Leaflet, featuring a Google Gemini API evacuation assistant with a rule-based safety fallback protocol.",
     },
+    {
+      role: "Hardware & Quality Control Intern (PRAKERIN)",
+      company: "PT Tera Data Indonusa",
+      period: "Sep 2021 — Dec 2021",
+      summary:
+        "Assembled computer hardware systems ensuring optimal integration across storage, memory, and processing units. Executed Quality Control component testing, systematic hardware troubleshooting, and daily technical audit documentation.",
+    },
   ] as ExperienceItem[],
   education: [
     {
-      degree: "Bachelor of Informatics Engineering",
+      degree: "Bachelor of Informatics Engineering (S1)",
       school: "Universitas Gunadarma",
-      period: "2023 to Present",
+      period: "2023 — Present",
     },
     {
       degree: "IT - AI Agent for Programming (Score: 97/100)",
@@ -86,16 +96,17 @@ export const site = {
     title: "AI Integration",
     body: "Connecting language models and machine learning to products without sacrificing clarity, speed, or user control.",
     items: [
-      "Google Gemini SDK & structured JSON output",
+      "Google Gemini SDK, structured outputs & guardrails",
       "Machine Learning (K-Means Clustering & TensorFlow)",
       "AI agents for workflow automation",
       "SHA-256 caching & rule-based safety fallbacks",
     ],
   },
   currentlyLearning: [
-    "Multimodal extraction & AI agent workflows",
-    "ONNX model inference in web environments",
-    "Linux VPS server deployment & management",
-    "LLM inference cost and latency optimization",
+    "Custom Deep Learning model training from scratch",
+    "Automated ML inference pipelines with GitHub Actions",
+    "RAG (Retrieval-Augmented Generation) chatbot architecture",
+    "Designing efficient, scalable backend API architectures",
+    "Modular web architecture for team collaboration",
   ],
 };
