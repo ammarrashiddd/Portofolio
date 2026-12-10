@@ -24,7 +24,7 @@ export const site = {
     "Hi! I'm an Informatics Engineering student at Universitas Gunadarma passionate about full-stack development and AI integration. Let's connect and build something great!",
   bio: [
     "I am a final-year Informatics Engineering student at Universitas Gunadarma focusing on full-stack web development. I specialize in architecting end-to-end applications, from relational database schemas and REST APIs to responsive user interfaces.",
-    "Recently, I have been actively combining web technologies with applied AI—ranging from transaction pattern clustering and Google Gemini API integration in a smart budgeting app (MONO) to an adaptive evacuation assistant in an earthquake preparedness platform (GTek).",
+    "Recently, I have been combining web technologies with applied AI. My work includes transaction pattern clustering and Google Gemini API integration in a smart budgeting app (MONO), as well as an adaptive evacuation assistant for an earthquake preparedness platform (GTek).",
   ],
   github: "https://github.com/ammarrashiddd",
   linkedin: "https://www.linkedin.com/in/muhammad-ammar-rashid-7b7338322",
@@ -46,7 +46,7 @@ export const site = {
     {
       role: "Next AI Engineer Cohort",
       company: "ASAH 2026",
-      period: "2026 — Present",
+      period: "2026 to Present",
       summary:
         "Participating in an intensive Artificial Intelligence Engineering program focused on developing Python-based Machine Learning, Deep Learning, and Generative AI solutions.",
     },
@@ -69,7 +69,7 @@ export const site = {
     {
       degree: "Bachelor of Informatics Engineering",
       school: "Universitas Gunadarma",
-      period: "2023 — Present",
+      period: "2023 to Present",
     },
     {
       degree: "IT - AI Agent for Programming (Score: 97/100)",

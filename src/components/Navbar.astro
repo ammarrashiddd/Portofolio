@@ -15,14 +15,14 @@ const isActive = (href: string) =>
 ---
 
 <header class="sticky top-0 z-50 border-b border-bg-light-3 bg-bg-light/90 backdrop-blur">
-  <a href="#main" class="skip-link">Lewati ke konten</a>
+  <a href="#main" class="skip-link">Skip to content</a>
   <div class="wrap">
     <div class="flex h-16 items-center justify-between gap-4">
       <a href="/" class="font-display text-xl font-extrabold tracking-tight text-text-dark">
         {site.firstName.toUpperCase()}<span class="text-accent-blue">.</span>
       </a>
 
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
         {nav.map((item) => (
           <a
             href={item.href}
@@ -62,7 +62,7 @@ const isActive = (href: string) =>
             href="/contact"
             class="btn ml-1 bg-accent-lime text-surface-dark hover:bg-accent-blue hover:text-text-light"
           >
-            Hubungi
+            Contact me
           </a>
         </span>
       </div>
@@ -70,7 +70,7 @@ const isActive = (href: string) =>
 
     <nav
       class="-mx-1 flex gap-1 overflow-x-auto pb-3 md:hidden"
-      aria-label="Navigasi utama (mobile)"
+      aria-label="Main navigation (mobile)"
     >
       {nav.map((item) => (
         <a

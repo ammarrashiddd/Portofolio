@@ -10,13 +10,13 @@ const chipLime =
   "rounded-full border border-black/15 bg-black/5 px-3 py-1 text-xs font-semibold text-surface-dark";
 ---
 
-<BaseLayout title={`About — ${site.name}`} description={site.bio[0]}>
+<BaseLayout title={`About | ${site.name}`} description={site.bio[0]}>
   <section class="bg-bg-light py-14 sm:py-20">
     <div class="wrap">
       <header class="mb-10 max-w-2xl">
         <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">About</p>
         <h1 class="font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl">
-          Developer yang suka produk jadi, bukan hanya kode.
+          A developer who cares about finished products, not just code.
         </h1>
         <p class="mt-4 font-athelas text-lg leading-relaxed text-surface-card">
           {site.role} · {site.focus} · {site.location}
@@ -26,7 +26,7 @@ const chipLime =
       <div class="bento-grid">
         <BentoCard className="bento-lg">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.18em] text-text-muted">Profil</p>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-text-muted">Profile</p>
             <h2 class="mt-2 font-display text-2xl font-extrabold">{site.name}</h2>
             <p class="mt-1 text-sm font-semibold text-bg-light-3">
               {site.role} · {site.focus}
@@ -49,7 +49,7 @@ const chipLime =
         </BentoCard>
 
         <BentoCard className="bento-card--lime bento-md">
-          <p class="text-xs font-bold uppercase tracking-[0.18em]">Integrasi AI</p>
+          <p class="text-xs font-bold uppercase tracking-[0.18em]">AI integration</p>
           <p class="text-sm font-semibold leading-relaxed">{site.aiFocus.body}</p>
           <ul class="space-y-1.5 text-sm font-semibold">
             {site.aiFocus.items.map((item) => (
@@ -62,7 +62,7 @@ const chipLime =
         </BentoCard>
 
         <BentoCard className="bento-card--light bento-lg">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Pengalaman</p>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">Experience</p>
           <ul class="flex flex-col divide-y divide-bg-light-3">
             {site.experience.map((job) => (
               <li class="py-3 first:pt-0 last:pb-0">
@@ -80,7 +80,7 @@ const chipLime =
         </BentoCard>
 
         <BentoCard className="bento-card--blue bento-md">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">Pendidikan</p>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">Education</p>
           <ul class="space-y-3">
             {site.education.map((item) => (
               <li>
@@ -94,14 +94,14 @@ const chipLime =
 
         <BentoCard className="bento-card--light bento-md">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-blue">
-            Sedang dipelajari
+            Currently learning
           </p>
           <div class="flex flex-wrap gap-2">
             {site.currentlyLearning.map((item) => <span class={chipLight}>{item}</span>)}
           </div>
           <p class="flex items-center gap-2 font-athelas text-sm text-surface-card">
             <Icon name="brain" size={18} class="text-accent-blue" />
-            Fokus pada AI yang berguna, bukan sekadar demo.
+            Focused on useful AI, not just demos.
           </p>
         </BentoCard>
       </div>

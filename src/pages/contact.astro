@@ -9,28 +9,28 @@ const inputClass =
 ---
 
 <BaseLayout
-  title={`Contact — ${site.name}`}
-  description="Hubungi Raka Pratama untuk kolaborasi, tawaran kerja, atau pertanyaan seputar proyek."
+  title={`Contact | ${site.name}`}
+  description={`Contact ${site.name} about collaborations, job opportunities, or project inquiries.`}
 >
   <section class="bg-bg-light py-14 sm:py-20">
     <div class="wrap">
       <header class="mb-10 max-w-2xl">
         <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent-blue">Contact</p>
         <h1 class="font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl">
-          Ceritakan yang sedang Anda bangun.
+          Tell me what you are building.
         </h1>
         <p class="mt-4 font-athelas text-lg leading-relaxed text-surface-card">
-          Isi form di bawah atau kirim email langsung. Sertakan konteks singkat agar balasan saya
-          lebih berguna.
+          Use the form below or email me directly. A little context helps me give you a more useful
+          reply.
         </p>
       </header>
 
       <div class="bento-grid">
         <BentoCard className="bento-card--light bento-lg">
           <div>
-            <h2 class="font-display text-2xl font-extrabold">Kirim pesan</h2>
+            <h2 class="font-display text-2xl font-extrabold">Send a message</h2>
             <p class="mt-1 text-sm font-semibold text-surface-card">
-              Kolom bertanda wajib diisi.
+              Fields marked as required must be filled in.
             </p>
           </div>
 
@@ -43,13 +43,13 @@ const inputClass =
           >
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="flex flex-col gap-1.5">
-                <label for="name" class="text-sm font-bold text-text-dark">Nama</label>
+                <label for="name" class="text-sm font-bold text-text-dark">Name</label>
                 <input
                   id="name"
                   name="name"
                   type="text"
                   autocomplete="name"
-                  placeholder="Nama Anda"
+                  placeholder="Your name"
                   class={inputClass}
                   required
                 />
@@ -61,7 +61,7 @@ const inputClass =
                   name="email"
                   type="email"
                   autocomplete="email"
-                  placeholder="nama@domain.com"
+                  placeholder="name@example.com"
                   class={inputClass}
                   required
                 />
@@ -69,12 +69,12 @@ const inputClass =
             </div>
 
             <div class="flex flex-col gap-1.5">
-              <label for="message" class="text-sm font-bold text-text-dark">Pesan</label>
+              <label for="message" class="text-sm font-bold text-text-dark">Message</label>
               <textarea
                 id="message"
                 name="message"
                 rows="5"
-                placeholder="Apa yang ingin Anda diskusikan?"
+                placeholder="What would you like to discuss?"
                 class={inputClass}
                 required
               ></textarea>
@@ -84,21 +84,21 @@ const inputClass =
               type="submit"
               class="btn self-start bg-accent-blue px-6 text-text-light hover:bg-accent-lime hover:text-surface-dark"
             >
-              Kirim pesan
+              Send message
               <Icon name="paper-plane-tilt" size={18} />
             </button>
 
             <p id="form-status" role="status" aria-live="polite" class="text-sm font-semibold text-accent-blue"></p>
 
             <p class="text-xs font-semibold text-text-muted">
-              Form ini membuka aplikasi email Anda dengan nama, alamat, dan pesan yang sudah
-              terisi. Kirim dari sana; tidak ada data yang disimpan di situs ini.
+              This form opens your email app with your name, email address, and message filled in.
+              Send the email from there. This site does not store your data.
             </p>
           </form>
         </BentoCard>
 
         <BentoCard className="bento-card--stack bento-md">
-          <p class="text-xs font-bold uppercase tracking-[0.18em] text-text-muted">Detail</p>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-text-muted">Details</p>
           <ul class="space-y-4 text-sm font-semibold">
             <li class="flex items-center gap-3">
               <Icon name="envelope-simple" size={22} class="text-accent-lime" />
@@ -125,7 +125,7 @@ const inputClass =
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1 text-sm font-semibold text-accent-lime hover:underline"
             >
-              Buka
+              View GitHub profile
               <Icon name="arrow-up-right" size={14} />
             </a>
           </div>
@@ -141,7 +141,7 @@ const inputClass =
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1 text-sm font-semibold text-accent-lime hover:underline"
             >
-              Buka
+              View LinkedIn profile
               <Icon name="arrow-up-right" size={14} />
             </a>
           </div>
@@ -169,13 +169,13 @@ const inputClass =
       const message = String(data.get("message") ?? "");
       const to = form.dataset.email ?? "";
 
-      const subject = encodeURIComponent(`Pesan dari ${name}`);
-      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      const subject = encodeURIComponent(`Message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);
       window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
 
       if (status) {
         status.textContent =
-          "Aplikasi email Anda dibuka. Kirim pesan dari sana untuk menyelesaikan.";
+          "Your email app has opened. Send the message there to complete the process.";
       }
     });
   };

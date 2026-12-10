@@ -38,7 +38,7 @@ const p = accentTheme[accent];
     <p class={`flex items-center gap-2 text-xs font-bold ${p.meta}`}>
       <span>{year}</span>
       <span aria-hidden="true">·</span>
-      <span>{stack.length} teknologi</span>
+      <span>{stack.length} {stack.length === 1 ? "Technology" : "Technologies"}</span>
     </p>
 
     <h3 class="font-display text-2xl font-extrabold leading-tight">{title}</h3>
@@ -56,7 +56,7 @@ const p = accentTheme[accent];
     </div>
 
     <p class="flex items-center gap-1 pt-1 text-sm font-bold">
-      Lihat detail
+      See details
       <span
         class="transition-transform duration-300 group-hover:translate-x-0.5"
         aria-hidden="true"

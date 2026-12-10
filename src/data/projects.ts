@@ -23,16 +23,16 @@ export const projects: Project[] = [
     slug: "nusa-commerce",
     title: "Nusa Commerce",
     description:
-      "Toko online dengan katalog, keranjang, dan dashboard admin. Pembayaran lewat Stripe dan stok tersinkron otomatis.",
+      "An online store with a product catalog, shopping cart, and admin dashboard. Stripe handles payments, and inventory syncs automatically.",
     role: "Full stack developer",
     problem:
-      "Penjual kecil mengelola stok di spreadsheet dan pesanan di chat, sehingga stok sering tidak sinkron.",
+      "Small sellers manage inventory in spreadsheets and orders in chat, which often leads to inaccurate stock counts.",
     approach:
-      "Katalog, keranjang, dan pembayaran Stripe dibangun sebagai satu alur. Stok diperbarui lewat webhook pembayaran agar tidak terpotong dua kali.",
+      "The catalog, cart, and Stripe payments work as one flow. Payment webhooks update inventory to prevent duplicate deductions.",
     highlights: [
-      "Checkout selesai dalam tiga langkah",
-      "Stok berkurang setelah pembayaran terkonfirmasi",
-      "Dashboard admin untuk pesanan dan produk",
+      "Checkout takes three steps",
+      "Inventory updates after payment is confirmed",
+      "An admin dashboard for orders and products",
     ],
     stack: ["Next.js", "Node.js", "PostgreSQL", "Stripe"],
     category: "Full Stack",
@@ -44,18 +44,18 @@ export const projects: Project[] = [
   },
   {
     slug: "asisten-ai-produk",
-    title: "Asisten AI Produk",
+    title: "AI Product Assistant",
     description:
-      "Chatbot dukungan pelanggan yang menjawab dari dokumentasi produk memakai RAG, dengan kutipan sumber di setiap jawaban.",
+      "A customer support chatbot that answers questions from product documentation using RAG and cites its sources.",
     role: "AI engineer",
     problem:
-      "Tim dukungan menjawab pertanyaan yang sama berulang kali karena dokumentasi tersebar di banyak halaman.",
+      "Support teams answer the same questions repeatedly because documentation is spread across many pages.",
     approach:
-      "Dokumentasi dipecah menjadi potongan kecil dan disimpan di pgvector. Model hanya menjawab dari potongan yang relevan, lalu menyertakan sumbernya.",
+      "Documentation is split into smaller chunks and stored in pgvector. The model answers only from relevant chunks and includes its sources.",
     highlights: [
-      "Jawaban menyertakan tautan ke halaman sumber",
-      "Pertanyaan di luar dokumentasi dijawab tidak tahu",
-      "Evaluasi 40 pertanyaan uji sebelum rilis",
+      "Answers include links to source pages",
+      "Questions outside the documentation receive an 'I don't know' response",
+      "Evaluated against 40 test questions before release",
     ],
     stack: ["React", "Python", "OpenAI API", "pgvector"],
     category: "AI",
@@ -67,18 +67,18 @@ export const projects: Project[] = [
   },
   {
     slug: "kanban-kolaboratif",
-    title: "Kanban Kolaboratif",
+    title: "Collaborative Kanban Board",
     description:
-      "Papan tugas real-time untuk tim kecil: drag-and-drop, komentar, dan notifikasi tanpa perlu refresh.",
+      "A real-time task board for small teams, with drag-and-drop, comments, and notifications without refreshing the page.",
     role: "Frontend developer",
     problem:
-      "Tim kecil butuh papan tugas yang bisa diubah bersama tanpa menekan refresh.",
+      "Small teams need a task board they can update together without refreshing the page.",
     approach:
-      "Firebase Realtime Database menyinkronkan kartu dan komentar, sementara antarmuka Vue memperbarui papan langsung dari event.",
+      "Firebase Realtime Database syncs cards and comments, while the Vue interface updates the board as events arrive.",
     highlights: [
-      "Drag-and-drop antar kolom",
-      "Komentar dan notifikasi real-time",
-      "Nyaman dipakai di layar ponsel",
+      "Drag and drop cards between columns",
+      "Real-time comments and notifications",
+      "Works on mobile screens",
     ],
     stack: ["Vue.js", "Firebase", "Tailwind CSS"],
     category: "Full Stack",
@@ -89,18 +89,18 @@ export const projects: Project[] = [
   },
   {
     slug: "catatan-belajar-ai",
-    title: "Catatan Belajar AI",
+    title: "AI Learning Notes",
     description:
-      "Repositori catatan dan eksperimen integrasi AI: prompt, arsitektur RAG, dan hasil evaluasi tiap percobaan.",
-    role: "Penulis dan maintainer",
+      "A repository of AI integration notes and experiments, including prompts, RAG architectures, and evaluation results.",
+    role: "Writer and maintainer",
     problem:
-      "Eksperimen AI mudah hilang di riwayat chat dan notebook yang berserakan.",
+      "AI experiments are easy to lose in chat histories and scattered notebooks.",
     approach:
-      "Setiap eksperimen dicatat sebagai halaman Markdown berisi prompt, arsitektur, dan hasil evaluasi, lalu dibangun statis dengan Astro.",
+      "Each experiment is documented in a Markdown page with its prompt, architecture, and evaluation results, then built as a static site with Astro.",
     highlights: [
-      "Satu halaman per eksperimen",
-      "Prompt dan hasil evaluasi tersimpan bersama",
-      "Pencarian teks penuh tanpa backend",
+      "One page for each experiment",
+      "Prompts and evaluation results stay together",
+      "Full-text search without a backend",
     ],
     stack: ["Astro", "Markdown", "TypeScript"],
     category: "AI",
@@ -111,18 +111,18 @@ export const projects: Project[] = [
   },
   {
     slug: "dashboard-analitik",
-    title: "Dashboard Analitik",
+    title: "Analytics Dashboard",
     description:
-      "Dashboard ringkas untuk memantau penjualan dan trafik, dengan filter periode dan ekspor CSV.",
+      "A compact dashboard for tracking sales and traffic, with date filters and CSV exports.",
     role: "Full stack developer",
     problem:
-      "Laporan penjualan bulanan disusun manual dari ekspor CSV dan memakan satu hari kerja.",
+      "Preparing monthly sales reports from CSV exports takes a full workday.",
     approach:
-      "Transaksi diagregasi di PostgreSQL, ditampilkan sebagai grafik dengan filter periode, lalu bisa diekspor kembali ke CSV.",
+      "Transactions are aggregated in PostgreSQL, displayed in charts with date filters, and available for export to CSV.",
     highlights: [
-      "Filter periode tanpa memuat ulang halaman",
-      "Ekspor CSV mengikuti filter aktif",
-      "Query agregasi diindeks untuk data setahun",
+      "Filter dates without reloading the page",
+      "CSV exports respect the active filters",
+      "Aggregation queries are indexed for a year's worth of data",
     ],
     stack: ["Next.js", "Drizzle", "PostgreSQL", "Chart.js"],
     category: "Full Stack",
