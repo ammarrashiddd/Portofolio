@@ -103,6 +103,36 @@ const pad = (n: number) => String(n).padStart(2, "0");
               {project.approach}
             </p>
           </section>
+
+          {project.previewImages?.length > 0 && (
+            <div
+              role="group"
+              aria-label={`${project.title} website previews`}
+              class="grid gap-4 sm:grid-cols-2"
+            >
+              {project.previewImages.map((preview) => (
+                <button
+                  type="button"
+                  data-preview-trigger
+                  data-preview-src={preview.src}
+                  data-preview-alt={preview.alt}
+                  data-preview-width={preview.width}
+                  data-preview-height={preview.height}
+                  aria-label={`View full-size preview: ${preview.alt}`}
+                  class="group w-full cursor-pointer overflow-hidden rounded-2xl p-0 text-left"
+                >
+                  <img
+                    src={preview.src}
+                    alt={preview.alt}
+                    width={preview.width}
+                    height={preview.height}
+                    loading="lazy"
+                    class="aspect-video w-full rounded-2xl border border-bg-light-3 object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <aside class="flex flex-col gap-5">
@@ -151,4 +181,96 @@ const pad = (n: number) => String(n).padStart(2, "0");
       </a>
     </div>
   </section>
+
+  {project.previewImages?.length > 0 && (
+    <dialog
+      data-preview-dialog
+      aria-label="Project preview"
+      class="fixed inset-0 m-auto h-[85dvh] max-h-[85dvh] w-[calc(100vw-2rem)] max-w-5xl overflow-hidden rounded-2xl border border-bg-light-3 bg-surface-dark/95 p-0 text-text-light backdrop:bg-surface-dark/60"
+    >
+      <div class="flex h-full flex-col">
+        <div class="flex shrink-0 justify-end p-3 sm:p-5">
+          <form method="dialog">
+            <button
+              type="submit"
+              class="btn cursor-pointer bg-bg-light text-surface-dark hover:bg-accent-lime"
+            >
+              Close preview
+              <Icon name="x" size={18} />
+            </button>
+          </form>
+        </div>
+        <div class="min-h-0 flex-1 overflow-auto px-3 pb-3 sm:px-8 sm:pb-8">
+          <img
+            data-preview-full
+            alt=""
+            width="1"
+            height="1"
+            class="mx-auto h-auto w-full max-w-[1440px] rounded-lg object-contain"
+          />
+        </div>
+      </div>
+    </dialog>
+  )}
 </BaseLayout>
+
+<script>
+  let activePreviewTrigger: HTMLButtonElement | null = null;
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const trigger = event.target.closest<HTMLButtonElement>("[data-preview-trigger]");
+    if (!trigger) return;
+
+    const dialog = document.querySelector<HTMLDialogElement>("[data-preview-dialog]");
+    const fullImage = dialog?.querySelector<HTMLImageElement>("[data-preview-full]");
+    const closeButton = dialog?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const { previewSrc, previewAlt, previewWidth, previewHeight } = trigger.dataset;
+    const width = Number(previewWidth);
+    const height = Number(previewHeight);
+
+    if (!dialog || !fullImage || !closeButton) return;
+    if (
+      !previewSrc ||
+      !previewAlt ||
+      !Number.isInteger(width) ||
+      width <= 0 ||
+      !Number.isInteger(height) ||
+      height <= 0
+    ) {
+      console.error("Project preview is missing image metadata.");
+      return;
+    }
+
+    fullImage.src = previewSrc;
+    fullImage.alt = previewAlt;
+    fullImage.width = width;
+    fullImage.height = height;
+    activePreviewTrigger = trigger;
+    dialog.showModal();
+    closeButton.focus();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+
+    const dialog = document.querySelector<HTMLDialogElement>("[data-preview-dialog][open]");
+    if (!dialog) return;
+
+    event.preventDefault();
+    dialog.close();
+  });
+
+  document.addEventListener(
+    "close",
+    (event) => {
+      if (!(event.target instanceof HTMLDialogElement)) return;
+      if (!event.target.matches("[data-preview-dialog]")) return;
+
+      activePreviewTrigger?.focus();
+      activePreviewTrigger = null;
+    },
+    true,
+  );
+</script>
