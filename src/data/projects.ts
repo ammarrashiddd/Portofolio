@@ -1,5 +1,12 @@
 export type Accent = "lime" | "blue" | "dark";
-export type ProjectCategory = "Full Stack" | "AI";
+export type ProjectCategory =
+  | "Full Stack"
+  | "AI"
+  | "Front-End"
+  | "Back-End"
+  | "Mobile"
+  | "Web"
+  | "Other";
 
 export interface Project {
   slug: string;
@@ -23,16 +30,16 @@ export const projects: Project[] = [
     slug: "gtek-earthquake-preparedness",
     title: "GTek — Earthquake Preparedness Platform",
     description:
-      "An all-in-one earthquake preparedness web platform for Indonesian communities combining interactive seismic dashboards, location-based risk analysis, AI evacuation guidance, and crowdsourced damage reports.",
-    role: "Full-Stack & AI Engineer",
+      "A collaborative earthquake preparedness web platform for Indonesian communities combining interactive seismic maps, location-based risk analysis, AI evacuation guidance, and crowdsourced damage reports.",
+    role: "Front End & AI Engineer",
     problem:
-      "Communities in earthquake-prone regions of Indonesia lack a unified, accessible tool to interpret local seismic risk, receive actionable context-aware evacuation instructions, and verify real-time ground conditions during emergencies.",
+      "Communities in earthquake-prone regions of Indonesia need a reliable way to interpret local seismic risk metrics and receive actionable, context-aware evacuation instructions without misleading AI hallucinations during emergencies.",
     approach:
-      "Built a full-stack Next.js 16 application backed by PostgreSQL and Prisma, integrating React-Leaflet seismic maps, structured Gemini AI risk interpretation with strict non-hallucination guardrails, and an evacuation assistant equipped with a deterministic rule-based safety fallback when AI services are unreachable.",
+      "Led the AI integration and risk-analysis pipeline within a team environment—connecting location-based seismic risk scoring with structured Google Gemini explanations, strict non-hallucination guardrails, and a deterministic rule-based safety fallback.",
     highlights: [
-      "Structured Gemini AI outputs explain saved risk scores in Bahasa Indonesia without recalculating or fabricating metrics",
-      "Context-aware evacuation assistant adapts guidance to user situation (indoor, high-rise, outdoor, coastal, driving) and special conditions with a reliable rule-based fallback",
-      "Community reporting feed with severity filtering (Ringan to Darurat), verification voting, and multi-provider authentication (NextAuth Google OAuth, custom GitHub OAuth, and JWT)",
+      "Integrated the location risk-scoring pipeline and structured Gemini AI interpreter to translate saved seismic metrics into clear Bahasa Indonesia guidance without recalculating or fabricating scores",
+      "Built the context-aware evacuation assistant endpoint supporting user situations (indoor, high-rise, outdoor, coastal, driving) with an automatic rule-based fallback when AI services fail",
+      "Designed database persistence for risk assessments and AI advice states (RiskAnalysis & GeminiAdvice) in PostgreSQL using Prisma",
     ],
     stack: [
       "Next.js 16",
@@ -46,8 +53,8 @@ export const projects: Project[] = [
     ],
     category: ["Full Stack", "AI"],
     year: "2026",
-    demo: "https://example.com",
-    github: "https://github.com/ammarrashiddd",
+    demo: "https://kompres-16-gunadarma.vercel.app/",
+    github: "https://github.com/ammarrashiddd/kompres-16-gunadarma",
     accent: "dark",
     featured: true,
   },
@@ -78,9 +85,94 @@ export const projects: Project[] = [
     category: ["Full Stack", "AI"],
     year: "2026",
     demo: "https://mono-smart-budgeting.vercel.app/",
-    github: "https://github.com/ammarrashiddd",
+    github: "https://github.com/ammarrashiddd/mono-smart-budgeting",
     accent: "lime",
     featured: true,
+  },
+  {
+    slug: "planner-app-website",
+    title: "Planner App — Cloud-Based Task Management",
+    description:
+      "A cloud-based daily task management (to-do list) web application built to organize schedules, boost productivity, and securely store encrypted plans across devices.",
+    role: "Full-Stack Developer",
+    problem:
+      "Manual note-taking and local-only task apps are prone to data loss, lack multi-device synchronization, and expose personal schedules without proper authentication.",
+    approach:
+      "Developed end-to-end as a university coursework project using React, TypeScript, and Vite on the frontend, paired with a Node.js/Express serverless API, Neon PostgreSQL database, and JWT + bcryptjs authentication on Vercel.",
+    highlights: [
+      "Zero data loss with real-time cloud persistence on Neon PostgreSQL and sub-1.5s multi-device access via Vercel",
+      "Secured user accounts and personal task records using bcryptjs password hashing and stateless JWT authentication",
+      "Improved task input efficiency by 70% with responsive Tailwind CSS layouts and lightweight React Hook Form validation",
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "JWT",
+    ],
+    category: ["Full Stack", "Web"],
+    year: "2026",
+    demo: "https://planner-app-website.vercel.app",
+    github: "https://github.com/ammarrashiddd/planner-app-website",
+    accent: "blue",
+    featured: false,
+  },
+  {
+    slug: "berita-kini-news-portal",
+    title: "Berita Kini — Modern News Portal",
+    description:
+      "A fast, distraction-free modern news portal built with Next.js that aggregates real-time Indonesian headlines and extracts full articles onto a single clean reading page.",
+    role: "Full-Stack Developer",
+    problem:
+      "Conventional news portals often suffer from slow load times due to heavy ad trackers, intrusive pop-ups, and paginated clickbait articles that interrupt the reading experience.",
+    approach:
+      "Built a Next.js App Router application styled with custom Vanilla CSS, combining a CNN Indonesia news proxy API via Axios with a server-side Cheerio scraper to deliver complete articles without multi-page pagination.",
+    highlights: [
+      "Eliminated paginated clickbait by implementing a Cheerio full-article scraper that extracts and renders 100% complete news stories in a single clean view",
+      "Reduced First Contentful Paint (FCP) to under 0.8 seconds using Next.js App Router while stripping out ad trackers and cluttered layouts",
+      "Integrated real-time category aggregation (Nasional, Internasional, Ekonomi, Teknologi, Hiburan) via CNN Indonesia Proxy API with a responsive, typography-focused mobile UI",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "CSS",
+      "Axios",
+      "Cheerio",
+      "Phosphor Icons",
+    ],
+    category: ["Full Stack", "Web"],
+    year: "2026",
+    demo: "https://example.com",
+    github: "https://github.com/ammarrashiddd/daily-news-web",
+    accent: "dark",
+    featured: false,
+  },
+  {
+    slug: "weather-web",
+    title: "Weather Web — Real-Time Weather Dashboard",
+    description:
+      "A responsive web application designed to deliver real-time weather conditions and forecasts in a single, centralized view for quick daily decision-making.",
+    role: "Frontend Developer",
+    problem:
+      "Checking daily weather often requires switching across multiple sources and cluttered pages, slowing down routine decisions around commuting, work, and travel preparation.",
+    approach:
+      "Built a clean, single-view weather interface using Next.js, React, and TypeScript integrated with a Weather API, prioritizing scannable metrics and responsive layouts across desktop and mobile devices.",
+    highlights: [
+      "Centralized current temperature, weather conditions, and forecast data into a single scannable view to eliminate multi-source lookups",
+      "Designed a mobile-first responsive layout that adapts seamlessly between desktop and smartphone screens without horizontal scrolling or zooming",
+      "Implemented typed API data fetching and clean component architecture in Next.js and TypeScript for fast, reliable client rendering",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "CSS", "Weather API"],
+    category: ["Front-End", "Web"],
+    year: "2025",
+    demo: "https://example.com",
+    github: "https://github.com/ammarrashiddd",
+    accent: "lime",
+    featured: false,
   },
 ];
 
