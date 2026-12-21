@@ -14,6 +14,7 @@ export function getStaticPaths() {
 const { project, index } = Astro.props;
 const p = accentTheme[project.accent];
 const next = projects[(index + 1) % projects.length];
+const previewImages = project.previewImages ?? [];
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
@@ -104,13 +105,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
             </p>
           </section>
 
-          {project.previewImages?.length > 0 && (
+          {previewImages.length > 0 && (
             <div
               role="group"
               aria-label={`${project.title} website previews`}
               class="grid gap-4 sm:grid-cols-2"
             >
-              {project.previewImages.map((preview) => (
+              {previewImages.map((preview) => (
                 <button
                   type="button"
                   data-preview-trigger
@@ -182,7 +183,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     </div>
   </section>
 
-  {project.previewImages?.length > 0 && (
+  {previewImages?.length > 0 && (
     <dialog
       data-preview-dialog
       aria-label="Project preview"
@@ -200,13 +201,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
             </button>
           </form>
         </div>
-        <div class="min-h-0 flex-1 overflow-auto px-3 pb-3 sm:px-8 sm:pb-8">
+        <div class="min-h-0 flex-1 overflow-auto overscroll-contain px-3 pb-3 sm:px-8 sm:pb-8">
           <img
             data-preview-full
             alt=""
             width="1"
             height="1"
-            class="mx-auto h-auto w-full max-w-[1440px] rounded-lg object-contain"
+            class="mx-auto h-auto w-full max-w-360 rounded-lg object-contain"
           />
         </div>
       </div>
@@ -216,9 +217,68 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <script>
   let activePreviewTrigger: HTMLButtonElement | null = null;
+  let lockedScrollY: number | null = null;
+  let previousBodyStyles: Map<
+    string,
+    {
+      value: string;
+      priority: string;
+    }
+  > | null = null;
+
+  const bodyLockProperties = ["position", "top", "left", "right", "width", "overflow"];
+
+  function lockPageScroll() {
+    if (lockedScrollY !== null) return;
+
+    lockedScrollY = window.scrollY;
+    previousBodyStyles = new Map(
+      bodyLockProperties.map((property) => [
+        property,
+        {
+          value: document.body.style.getPropertyValue(property),
+          priority: document.body.style.getPropertyPriority(property),
+        },
+      ]),
+    );
+
+    document.body.style.setProperty("position", "fixed");
+    document.body.style.setProperty("top", `-${lockedScrollY}px`);
+    document.body.style.setProperty("left", "0");
+    document.body.style.setProperty("right", "0");
+    document.body.style.setProperty("width", "100%");
+    document.body.style.setProperty("overflow", "hidden");
+  }
+
+  function unlockPageScroll(restoreScroll = true) {
+    if (lockedScrollY === null || !previousBodyStyles) return;
+
+    const scrollY = lockedScrollY;
+    for (const [property, { value, priority }] of previousBodyStyles) {
+      if (value) {
+        document.body.style.setProperty(property, value, priority);
+      } else {
+        document.body.style.removeProperty(property);
+      }
+    }
+
+    lockedScrollY = null;
+    previousBodyStyles = null;
+    if (restoreScroll) {
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: scrollY, behavior: "instant" }),
+      );
+    }
+  }
 
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
+
+    const openDialog = document.querySelector<HTMLDialogElement>("[data-preview-dialog][open]");
+    if (event.target === openDialog) {
+      openDialog.close();
+      return;
+    }
 
     const trigger = event.target.closest<HTMLButtonElement>("[data-preview-trigger]");
     if (!trigger) return;
@@ -249,6 +309,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     fullImage.height = height;
     activePreviewTrigger = trigger;
     dialog.showModal();
+    lockPageScroll();
     closeButton.focus();
   });
 
@@ -268,7 +329,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
       if (!(event.target instanceof HTMLDialogElement)) return;
       if (!event.target.matches("[data-preview-dialog]")) return;
 
-      activePreviewTrigger?.focus();
+      const trigger = activePreviewTrigger;
+      unlockPageScroll(trigger?.isConnected ?? false);
+      trigger?.focus({ preventScroll: true });
       activePreviewTrigger = null;
     },
     true,
